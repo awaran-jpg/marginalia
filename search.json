@@ -11,14 +11,14 @@
     "href": "statistics.html#reading-overview",
     "title": "Reading Statistics",
     "section": "Reading Overview",
-    "text": "Reading Overview\n\n\n2\nCurrently reading\n\n\n3\nBooks completed\n\n\n909\nPages in completed books\n\n\n333\nPages logged by date"
+    "text": "Reading Overview\n\n\n1\nCurrently reading\n\n\n4\nBooks completed\n\n\n1,171\nPages in completed books\n\n\n392\nPages logged by date"
   },
   {
     "objectID": "statistics.html#reading-habits",
     "href": "statistics.html#reading-habits",
     "title": "Reading Statistics",
     "section": "Reading Habits",
-    "text": "Reading Habits\n\n\n7\nDays with logged reading\n\n\n30.3\nAvg. pages per calendar day\n\n\n47.6\nAvg. pages per reading day\n\n\n\nDaily averages are calculated from the first to the latest recorded reading date. Dates without entries are treated as zero for these calculations, although an unlogged day does not necessarily mean no reading occurred.\nCompleted-book page counts and daily page logs are separate measures and should not be added together."
+    "text": "Reading Habits\n\n\n9\nDays with logged reading\n\n\n28\nAvg. pages per calendar day\n\n\n43.6\nAvg. pages per reading day\n\n\n\nDaily averages are calculated from the first to the latest recorded reading date. Dates without entries are treated as zero for these calculations, although an unlogged day does not necessarily mean no reading occurred.\nCompleted-book page counts and daily page logs are separate measures and should not be added together."
   },
   {
     "objectID": "statistics.html#recent-reading-activity",
@@ -53,21 +53,21 @@
     "href": "index.html#reading-at-a-glance",
     "title": "Marginalia",
     "section": "Reading at a Glance",
-    "text": "Reading at a Glance\n\n\n2\nCurrently reading\n\n\n3\nBooks completed\n\n\n333\nPages logged"
+    "text": "Reading at a Glance\n\n\n1\nCurrently reading\n\n\n4\nBooks completed\n\n\n392\nPages logged"
   },
   {
     "objectID": "index.html#currently-reading",
     "href": "index.html#currently-reading",
     "title": "Marginalia",
     "section": "Currently Reading",
-    "text": "Currently Reading\n\n\n\n\n\n\n\n\n\n\nCURRENTLY READING\n\nBrooklyn\n\nColm Tóibín\n\n\n\n\nPage 203 of 262 · 77.5%\n\n\n\n\n\n\n\n\n\n\nCURRENTLY READING\n\nL'avalée des avalés\n\nRéjean Ducharme\n\n\n\n\nPage 130 of 343 · 37.9%"
+    "text": "Currently Reading\n\n\n\n\n\n\n\n\n\n\nCURRENTLY READING\n\nL'avalée des avalés\n\nRéjean Ducharme\n\n\n\n\nPage 130 of 343 · 37.9%"
   },
   {
     "objectID": "index.html#recently-completed",
     "href": "index.html#recently-completed",
     "title": "Marginalia",
     "section": "Recently Completed",
-    "text": "Recently Completed\n\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nVolkswagen Blues\n\nJacques Poulin\nFinished November 18, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nThe Argumentative Indian: Writings on Indian History, Culture and Identity\n\nAmartya Sen\nFinished October 28, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nSilence\n\nShūsaku Endō\nFinished September 25, 2026\n\n\n\n\n\n\nView the full library"
+    "text": "Recently Completed\n\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nBrooklyn\n\nColm Tóibín\nFinished December 2, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nVolkswagen Blues\n\nJacques Poulin\nFinished November 18, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nThe Argumentative Indian: Writings on Indian History, Culture and Identity\n\nAmartya Sen\nFinished October 28, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nSilence\n\nShūsaku Endō\nFinished September 25, 2026\n\n\n\n\n\n\nView the full library"
   },
   {
     "objectID": "books/B009.html",
@@ -151,7 +151,7 @@
     "href": "books/B007.html",
     "title": "Brooklyn",
     "section": "",
-    "text": "READING DETAILS\n\n\nStatus\nReading\n\n\nLength\n262 pages\n\n\nStarted\nNovember 27, 2026\n\n\nFinished\nNot recorded\n\n\nLast recorded page\n203\n\n\nReading progress\n77.5%"
+    "text": "READING DETAILS\n\n\nStatus\nFinished\n\n\nLength\n262 pages\n\n\nStarted\nNovember 27, 2026\n\n\nFinished\nDecember 2, 2026\n\n\nLast recorded page\n262\n\n\nReading progress\n100%"
   },
   {
     "objectID": "books/B007.html#my-reflections",
@@ -165,7 +165,7 @@
     "href": "books/B007.html#reading-history",
     "title": "Brooklyn",
     "section": "Reading History",
-    "text": "Reading History\n\n\n\n\n\nDate\nPages Read\nPage Reached\n\n\n\n\n2026-11-27\n125\n125\n\n\n2026-11-28\n64\n189\n\n\n2026-11-29\n14\n203"
+    "text": "Reading History\n\n\n\n\n\nDate\nPages Read\nPage Reached\n\n\n\n\n2026-11-27\n125\n125\n\n\n2026-11-28\n64\n189\n\n\n2026-11-29\n14\n203\n\n\n2026-12-01\n26\n229\n\n\n2026-12-02\n33\n262"
   },
   {
     "objectID": "books/B006.html",
