@@ -34,7 +34,136 @@ marginalia_expected_pages <- function() {
 
 
 # --------------------------------------------------
-# 2. Validate bilingual website output
+# 2. Identify language and corresponding page
+# --------------------------------------------------
+
+marginalia_language_details <- function(page) {
+
+  french <- startsWith(page, "fr/")
+
+  target_page <- if (french) {
+    sub("^fr/", "", page)
+  } else {
+    paste0("fr/", page)
+  }
+
+  list(
+    current_label = if (french) "Français" else "English",
+    target_label = if (french) "English" else "Français",
+    target_lang = if (french) "en" else "fr",
+    target_page = target_page,
+    target_url = paste0(
+      MARGINALIA_URL, "/", target_page
+    )
+  )
+}
+
+
+# --------------------------------------------------
+# 3. Identify the primary navigation list
+# --------------------------------------------------
+
+marginalia_navbar <- function(html) {
+
+  xml2::xml_find_first(
+    html,
+    paste0(
+      '//*[@id="quarto-header"]',
+      '//ul[contains(concat(" ", ',
+      'normalize-space(@class), " "), ',
+      '" navbar-nav ")]',
+      '[count(.//a[contains(concat(" ", ',
+      'normalize-space(@class), " "), ',
+      '" nav-link ")]) >= 4]'
+    )
+  )
+}
+
+
+# --------------------------------------------------
+# 4. Inspect language selector structure
+# --------------------------------------------------
+
+marginalia_check_selector <- function(html, page) {
+
+  details <- marginalia_language_details(page)
+
+  nav <- marginalia_navbar(html)
+
+  buttons <- xml2::xml_find_all(
+    html,
+    '//*[@id="languages-button"]'
+  )
+
+  menus <- xml2::xml_find_all(
+    html,
+    '//*[@id="languages-links"]'
+  )
+
+  links <- xml2::xml_find_all(
+    html,
+    '//*[@id="languages-links"]//a'
+  )
+
+  if (inherits(nav, "xml_missing") ||
+      length(buttons) != 1L ||
+      length(menus) != 1L ||
+      length(links) != 1L) {
+
+    return(FALSE)
+  }
+
+  # The original dropdown is the first navbar item
+
+  first_button <- xml2::xml_find_all(
+    nav,
+    './li[1]/div/button[@id="languages-button"]'
+  )
+
+  first_menu <- xml2::xml_find_all(
+    nav,
+    './li[1]/div/ul[@id="languages-links"]'
+  )
+
+  valid_position <-
+    length(first_button) == 1L &&
+    length(first_menu) == 1L
+
+  valid_destination <- identical(
+    xml2::xml_attr(links[[1]], "href"),
+    details$target_url
+  )
+
+  valid_labels <-
+    identical(
+      trimws(xml2::xml_text(buttons[[1]])),
+      details$current_label
+    ) &&
+    identical(
+      trimws(xml2::xml_text(links[[1]])),
+      details$target_label
+    )
+
+  valid_toggle <- identical(
+    xml2::xml_attr(buttons[[1]], "data-bs-toggle"),
+    "dropdown"
+  )
+
+  valid_link_id <- identical(
+    xml2::xml_attr(links[[1]], "id"),
+    paste0("language-link-", details$target_lang)
+  )
+
+  valid_position &&
+    valid_destination &&
+    valid_labels &&
+    valid_toggle &&
+    valid_link_id
+}
+
+
+# --------------------------------------------------
+# 5. Validate bilingual website output
 # --------------------------------------------------
 
 validate_marginalia <- function(
@@ -51,16 +180,9 @@ validate_marginalia <- function(
       stop("Missing rendered page: ", path)
     }
 
-    html <- xml2::read_html(path)
-
-    buttons <- xml2::xml_find_all(
-      html,
-      '//*[@id="languages-button"]'
-    )
-
-    links <- xml2::xml_find_all(
-      html,
-      '//*[@id="languages-links"]//a'
+    html <- xml2::read_html(
+      path,
+      encoding = "UTF-8"
     )
 
     navigation <- xml2::xml_find_all(
@@ -73,44 +195,27 @@ validate_marginalia <- function(
       )
     )
 
-    expected <- if (startsWith(page, "fr/")) {
-      sub("^fr/", "", page)
-    } else {
-      paste0("fr/", page)
-    }
-
-    expected_url <- paste0(
-      MARGINALIA_URL,
-      "/",
-      expected
-    )
-
-    href <- xml2::xml_attr(links, "href")
-
-    valid_destination <-
-      length(href) == 1L &&
-      identical(unname(href), expected_url)
-
     data.frame(
       page = page,
-      language_selector = length(buttons) == 1L,
       navigation = length(navigation) >= 4L,
-      correct_destination = valid_destination
+      language_selector =
+        marginalia_check_selector(html, page)
     )
   })
 
   report <- do.call(rbind, report)
 
   failed <- report[
-    !report$language_selector |
-      !report$navigation |
-      !report$correct_destination,
+    !report$navigation |
+      !report$language_selector,
     ,
     drop = FALSE
   ]
 
   if (nrow(failed) > 0L) {
+
     print(failed)
+
     stop("Navigation validation failed.")
   }
 
@@ -148,6 +253,7 @@ validate_marginalia <- function(
     " pages have valid bilingual navigation."
   )
 
+  message("PASS: Language selector positions are correct.")
   message("PASS: Stylesheets are consistent.")
   message("PASS: Raw reflection files are excluded.")
 
@@ -156,7 +262,254 @@ validate_marginalia <- function(
 
 
 # --------------------------------------------------
-# 3. Clean production build
+# 6. Find an original working dropdown
+# --------------------------------------------------
+
+marginalia_dropdown_template <- function(
+    output_dir = "_site"
+) {
+
+  pages <- marginalia_expected_pages()
+
+  for (page in pages) {
+
+    path <- file.path(output_dir, page)
+
+    if (!file.exists(path)) {
+      next
+    }
+
+    html <- xml2::read_html(
+      path,
+      encoding = "UTF-8"
+    )
+
+    if (!marginalia_check_selector(html, page)) {
+      next
+    }
+
+    nav <- marginalia_navbar(html)
+
+    item <- xml2::xml_find_first(
+      nav,
+      "./li[1]"
+    )
+
+    message(
+      "Language selector template: ",
+      page
+    )
+
+    return(as.character(item))
+  }
+
+  stop(
+    "No correctly positioned language selector ",
+    "is available to use as a template."
+  )
+}
+
+
+# --------------------------------------------------
+# 7. Repair missing or misplaced language selectors
+# --------------------------------------------------
+
+repair_marginalia_navigation <- function(
+    output_dir = "_site"
+) {
+
+  pages <- marginalia_expected_pages()
+
+  template <- marginalia_dropdown_template(
+    output_dir
+  )
+
+  repaired <- character()
+
+  for (page in pages) {
+
+    path <- file.path(output_dir, page)
+
+    if (!file.exists(path)) {
+      stop("Missing rendered page: ", path)
+    }
+
+    html <- xml2::read_html(
+      path,
+      encoding = "UTF-8"
+    )
+
+    # Leave correct selectors untouched
+
+    if (marginalia_check_selector(html, page)) {
+      next
+    }
+
+    details <- marginalia_language_details(page)
+
+    if (!file.exists(file.path(
+      output_dir,
+      details$target_page
+    ))) {
+
+      stop(
+        "Missing translation: ",
+        details$target_page
+      )
+    }
+
+    nav <- marginalia_navbar(html)
+
+    if (inherits(nav, "xml_missing")) {
+      stop("Primary navigation not found: ", page)
+    }
+
+    # Locate any existing selector containers
+
+    old_items <- xml2::xml_find_all(
+      nav,
+      paste0(
+        './li[.//*[@id="languages-button"]',
+        ' or .//*[@id="languages-links"]',
+        ' or .//*[@id="languages-links-parent"]]'
+      )
+    )
+
+    # Remove previous reconstructed selectors
+
+    if (length(old_items) > 0L) {
+      xml2::xml_remove(old_items)
+    }
+
+    # Ensure no unexpected selector remains elsewhere
+
+    remaining <- xml2::xml_find_all(
+      html,
+      paste0(
+        '//*[@id="languages-button"',
+        ' or @id="languages-links"',
+        ' or @id="languages-links-parent"]'
+      )
+    )
+
+    if (length(remaining) > 0L) {
+      stop(
+        "Unexpected language selector structure: ",
+        page
+      )
+    }
+
+    # Copy the genuine dropdown structure
+
+    fragment <- xml2::read_html(
+      paste0(
+        "<html><body><ul>",
+        template,
+        "</ul></body></html>"
+      ),
+      encoding = "UTF-8"
+    )
+
+    item <- xml2::xml_find_first(
+      fragment,
+      "//body/ul/li"
+    )
+
+    button <- xml2::xml_find_first(
+      item,
+      './/*[@id="languages-button"]'
+    )
+
+    link <- xml2::xml_find_first(
+      item,
+      './/*[@id="languages-links"]//a'
+    )
+
+    # Update the button text without removing its icon
+
+    label <- xml2::xml_find_all(
+      button,
+      "./text()[normalize-space(.) != '']"
+    )
+
+    if (length(label) != 1L) {
+      stop("Unexpected template button text.")
+    }
+
+    xml2::xml_set_text(
+      label[[1]],
+      paste0(" ", details$current_label)
+    )
+
+    # Update the translated destination
+
+    xml2::xml_set_text(
+      link,
+      details$target_label
+    )
+
+    xml2::xml_set_attr(
+      link,
+      "href",
+      details$target_url
+    )
+
+    xml2::xml_set_attr(
+      link,
+      "id",
+      paste0(
+        "language-link-",
+        details$target_lang
+      )
+    )
+
+    xml2::xml_set_attr(
+      button,
+      "aria-expanded",
+      "false"
+    )
+
+    # Insert as the FIRST navigation item
+
+    xml2::xml_add_child(
+      nav,
+      item,
+      .where = 0L,
+      .copy = TRUE
+    )
+
+    # Validate before writing the corrected HTML
+
+    if (!marginalia_check_selector(html, page)) {
+      stop("Selector repair failed: ", page)
+    }
+
+    xml2::write_html(
+      html,
+      path,
+      encoding = "UTF-8"
+    )
+
+    repaired <- c(repaired, page)
+
+    message(
+      "Corrected language selector: ",
+      page
+    )
+  }
+
+  message(
+    "Navigation recovery complete: ",
+    length(repaired),
+    " pages repaired."
+  )
+
+  invisible(repaired)
+}
+
+
+# --------------------------------------------------
+# 8. Clean production build
 # --------------------------------------------------
 
 build_marginalia <- function() {
@@ -168,7 +521,7 @@ build_marginalia <- function() {
     file.exists("data/books.csv")
   )
 
-  # Move existing output outside the project
+  # Preserve the existing rendered website
 
   if (dir.exists("_site")) {
 
@@ -179,10 +532,13 @@ build_marginalia <- function() {
 
     stopifnot(file.rename("_site", backup))
 
-    message("Previous build backed up at: ", backup)
+    message(
+      "Previous build backed up at: ",
+      backup
+    )
   }
 
-  # Generate a fresh bilingual production website
+  # Render both languages
 
   babelquarto::render_website(
     project_path = normalizePath("."),
@@ -190,16 +546,24 @@ build_marginalia <- function() {
     preview = FALSE
   )
 
+  # Correct missing or misplaced dropdowns
+
+  repair_marginalia_navigation()
+
+  # Validate completed output
+
   validate_marginalia()
 
-  message("Production build ready for publication.")
+  message(
+    "Production build ready for publication."
+  )
 
   invisible(TRUE)
 }
 
 
 # --------------------------------------------------
-# 4. Git command helper
+# 9. Git command helper
 # --------------------------------------------------
 
 marginalia_git <- function(
@@ -233,12 +597,12 @@ marginalia_git <- function(
 
 
 # --------------------------------------------------
-# 5. Publish the verified output directly
+# 10. Publish the verified output directly
 # --------------------------------------------------
 
 publish_marginalia <- function(save = FALSE) {
 
-  # Validate again immediately before publication
+  # Validate immediately before publication
 
   validate_marginalia()
 
@@ -254,7 +618,7 @@ publish_marginalia <- function(save = FALSE) {
   root <- normalizePath(".")
   output <- normalizePath("_site")
 
-  # Require publication from the main source branch
+  # Require publication from main
 
   branch <- marginalia_git(
     c("branch", "--show-current"),
@@ -272,7 +636,7 @@ publish_marginalia <- function(save = FALSE) {
     root
   )
 
-  # Create an isolated Git worktree
+  # Create an isolated deployment worktree
 
   deployment <- tempfile(
     "marginalia-deployment-"
@@ -303,15 +667,14 @@ publish_marginalia <- function(save = FALSE) {
 
   }, add = TRUE)
 
-  # Remove the previous generated website
-  # ONLY inside the isolated deployment worktree
+  # Remove old generated files inside worktree only
 
   marginalia_git(
     c("rm", "-r", "--ignore-unmatch", "--", "."),
     deployment
   )
 
-  # Copy the complete verified bilingual output
+  # Copy the complete validated bilingual website
 
   files <- list.files(
     output,
@@ -330,7 +693,10 @@ publish_marginalia <- function(save = FALSE) {
 
   # Ensure GitHub Pages bypasses Jekyll
 
-  nojekyll <- file.path(deployment, ".nojekyll")
+  nojekyll <- file.path(
+    deployment,
+    ".nojekyll"
+  )
 
   if (!file.exists(nojekyll)) {
     stopifnot(file.create(nojekyll))
@@ -340,8 +706,7 @@ publish_marginalia <- function(save = FALSE) {
 
   validate_marginalia(deployment)
 
-  # Confirm that the rendered pages were copied
-  # without modification
+  # Verify that rendered pages are unchanged
 
   pages <- marginalia_expected_pages()
 
@@ -360,9 +725,11 @@ publish_marginalia <- function(save = FALSE) {
     )
   )
 
-  message("PASS: Deployment pages match verified build.")
+  message(
+    "PASS: Deployment pages match verified build."
+  )
 
-  # Stage and commit the generated website
+  # Stage and commit generated website
 
   marginalia_git(
     c("add", "-A"),
@@ -383,7 +750,6 @@ publish_marginalia <- function(save = FALSE) {
       ),
       deployment
     )
-
   }
 
   # Publish without rendering or force-pushing
@@ -396,7 +762,7 @@ publish_marginalia <- function(save = FALSE) {
     deployment
   )
 
-  # Confirm the remote branch points to our commit
+  # Verify the remote deployment commit
 
   local_commit <- marginalia_git(
     c("rev-parse", "HEAD"),
