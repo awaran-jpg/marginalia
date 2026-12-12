@@ -11,14 +11,14 @@
     "href": "statistics.html#mes-lectures-en-bref",
     "title": "Statistiques de lecture",
     "section": "Mes lectures en bref",
-    "text": "Mes lectures en bref\n\n\n1\nLivres en cours\n\n\n4\nLivres terminés\n\n\n1 171\nPages des livres terminés\n\n\n484\nPages consignées au carnet"
+    "text": "Mes lectures en bref\n\n\n1\nLivres en cours\n\n\n4\nLivres terminés\n\n\n1 171\nPages des livres terminés\n\n\n532\nPages consignées au carnet"
   },
   {
     "objectID": "statistics.html#habitudes-de-lecture",
     "href": "statistics.html#habitudes-de-lecture",
     "title": "Statistiques de lecture",
     "section": "Habitudes de lecture",
-    "text": "Habitudes de lecture\n\n\n11\nJournées de lecture consignées\n\n\n28,5\nMoyenne de pages par jour\n\n\n44\nMoyenne de pages par jour de lecture\n\n\n\nLes moyennes quotidiennes sont calculées de la première à la dernière date consignée au carnet. Les journées sans entrée comptent pour zéro dans ces calculs, même si l’absence d’une entrée ne veut pas nécessairement dire que je n’ai rien lu cette journée-là.\nLe nombre de pages des livres terminés et le nombre de pages consignées au carnet constituent deux mesures distinctes qu’il ne faut pas additionner."
+    "text": "Habitudes de lecture\n\n\n13\nJournées de lecture consignées\n\n\n23,1\nMoyenne de pages par jour\n\n\n40,9\nMoyenne de pages par jour de lecture\n\n\n\nLes moyennes quotidiennes sont calculées de la première à la dernière date consignée au carnet. Les journées sans entrée comptent pour zéro dans ces calculs, même si l’absence d’une entrée ne veut pas nécessairement dire que je n’ai rien lu cette journée-là.\nLe nombre de pages des livres terminés et le nombre de pages consignées au carnet constituent deux mesures distinctes qu’il ne faut pas additionner."
   },
   {
     "objectID": "statistics.html#lectures-récentes",
@@ -53,14 +53,14 @@
     "href": "index.html#mes-lectures-en-bref",
     "title": "Marginalia",
     "section": "Mes lectures en bref",
-    "text": "Mes lectures en bref\n\n\n1\nLivre en cours\n\n\n4\nLivres terminés\n\n\n484\nPages consignées"
+    "text": "Mes lectures en bref\n\n\n1\nLivre en cours\n\n\n4\nLivres terminés\n\n\n532\nPages consignées"
   },
   {
     "objectID": "index.html#en-cours-de-lecture",
     "href": "index.html#en-cours-de-lecture",
     "title": "Marginalia",
     "section": "En cours de lecture",
-    "text": "En cours de lecture\n\n\n\n\n\n\n\n\n\n\nEN COURS DE LECTURE\n\nL'avalée des avalés\n\nRéjean Ducharme\n\n\n\n\nPage 222 sur 343 · 64,7 %"
+    "text": "En cours de lecture\n\n\n\n\n\n\n\n\n\n\nEN COURS DE LECTURE\n\nL'avalée des avalés\n\nRéjean Ducharme\n\n\n\n\nPage 270 sur 343 · 78,7 %"
   },
   {
     "objectID": "index.html#dernières-lectures",
@@ -347,7 +347,7 @@
     "href": "books/lavalee-des-avales.html",
     "title": "L’avalée des avalés",
     "section": "",
-    "text": "RENSEIGNEMENTS SUR LA LECTURE\n\n\nStatut\nEn cours\n\n\nNombre de pages\n343 pages\n\n\nDébut de lecture\n19 novembre 2026\n\n\nFin de lecture\nNon consigné\n\n\nDernière page consignée\n222\n\n\nProgression de la lecture\n64,7 %"
+    "text": "RENSEIGNEMENTS SUR LA LECTURE\n\n\nStatut\nEn cours\n\n\nNombre de pages\n343 pages\n\n\nDébut de lecture\n19 novembre 2026\n\n\nFin de lecture\nNon consigné\n\n\nDernière page consignée\n270\n\n\nProgression de la lecture\n78,7 %"
   },
   {
     "objectID": "books/lavalee-des-avales.html#mes-réflexions",
@@ -361,7 +361,7 @@
     "href": "books/lavalee-des-avales.html#reading-history",
     "title": "L’avalée des avalés",
     "section": "Historique de lecture",
-    "text": "Historique de lecture\n\n\n\n\n\nDate\nPages lues\nPage atteinte\n\n\n\n\n2026-11-19\n34\n34\n\n\n2026-11-21\n32\n66\n\n\n2026-11-22\n44\n110\n\n\n2026-11-23\n20\n130\n\n\n2026-12-04\n46\n176\n\n\n2026-12-05\n46\n222"
+    "text": "Historique de lecture\n\n\n\n\n\nDate\nPages lues\nPage atteinte\n\n\n\n\n2026-11-19\n34\n34\n\n\n2026-11-21\n32\n66\n\n\n2026-11-22\n44\n110\n\n\n2026-11-23\n20\n130\n\n\n2026-12-04\n46\n176\n\n\n2026-12-05\n46\n222\n\n\n2026-12-08\n11\n233\n\n\n2026-12-11\n37\n270"
   },
   {
     "objectID": "books/B008.html",
