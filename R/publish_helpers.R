@@ -602,6 +602,10 @@ marginalia_git <- function(
 
 publish_marginalia <- function(save = FALSE) {
 
+  # Repair missing or misplaced language selectors
+
+  repair_marginalia_navigation()
+
   # Validate immediately before publication
 
   validate_marginalia()
