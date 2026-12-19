@@ -167,6 +167,44 @@ show_interactive_stats_plot(
 
 :::
 
+## Calendrier de lecture
+
+L'activité de lecture quotidienne pour la semaine en cours et les douze semaines précédentes. L'échelle de couleurs indique le nombre de pages consignées. Survolez une date pour en connaître les détails. Les journées sans entrée ne correspondent pas nécessairement à des journées sans lecture.
+
+::: {.stats-chart .stats-chart--light}
+
+```{r}
+#| echo: false
+#| warning: false
+
+show_interactive_stats_plot(
+  plot_reading_calendar(stats, lang, dark = FALSE),
+  lang = lang,
+  dark = FALSE,
+  width = 8.5,
+  height = 3.5
+)
+```
+
+:::
+
+::: {.stats-chart .stats-chart--dark}
+
+```{r}
+#| echo: false
+#| warning: false
+
+show_interactive_stats_plot(
+  plot_reading_calendar(stats, lang, dark = TRUE),
+  lang = lang,
+  dark = TRUE,
+  width = 8.5,
+  height = 3.5
+)
+```
+
+:::
+
 ## Lectures par mois
 
 Le nombre total de pages consignées au carnet chaque mois, pour les douze derniers mois de l'historique disponible, au maximum.

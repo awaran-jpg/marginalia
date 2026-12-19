@@ -35,6 +35,14 @@ prepare_statistics <- function() {
     reading_log
   )
 
+  # Dates with actual reading-log entries
+
+  recorded_dates <- sort(
+    unique(
+      reading_log$date[!is.na(reading_log$date)]
+    )
+  )
+
   # ------------------------------------------------
   # Daily reading totals
   # ------------------------------------------------
@@ -159,24 +167,26 @@ prepare_statistics <- function() {
   # Monthly reading activity
   # ------------------------------------------------
 
-  recorded_dates <- c(
+  monthly_activity_dates <- c(
     reading_log$date,
     books$date_finished
   )
 
-  recorded_dates <- recorded_dates[
-    !is.na(recorded_dates)
+  monthly_activity_dates <- monthly_activity_dates[
+    !is.na(monthly_activity_dates)
   ]
 
-  month_sequence <- if (length(recorded_dates) > 0) {
+  month_sequence <- if (
+    length(monthly_activity_dates) > 0
+  ) {
 
     seq.Date(
       from = lubridate::floor_date(
-        min(recorded_dates),
+        min(monthly_activity_dates),
         "month"
       ),
       to = lubridate::floor_date(
-        max(recorded_dates),
+        max(monthly_activity_dates),
         "month"
       ),
       by = "month"
@@ -288,8 +298,6 @@ prepare_statistics <- function() {
       )
     )
 
-
-
   # ------------------------------------------------
   # Return all shared statistics
   # ------------------------------------------------
@@ -309,6 +317,7 @@ prepare_statistics <- function() {
     average_reading_day = average_reading_day,
 
     daily_reading = daily_reading,
+    recorded_dates = recorded_dates,
     recent_reading = recent_reading,
 
     monthly_reading = monthly_reading,
@@ -386,22 +395,22 @@ stats_theme <- function(dark = FALSE) {
 
       axis.text = element_text(
         color = palette$muted,
-        size = 10
+        size = 12
       ),
 
       axis.title.y = element_text(
         color = palette$text,
-        size = 11,
+        size = 12,
         margin = margin(r = 12)
       ),
 
       axis.title.x = element_blank(),
 
       plot.margin = margin(
-        t = 12,
-        r = 18,
-        b = 12,
-        l = 8
+        t = 14,
+        r = 20,
+        b = 14,
+        l = 10
       )
 
     )
@@ -481,6 +490,7 @@ plot_daily_reading <- function(
 
     stats_theme(dark)
 }
+
 
 # --------------------------------------------------
 # 5. Monthly reading chart
@@ -563,8 +573,13 @@ plot_monthly_reading <- function(
 
     theme(
       axis.text.x = element_text(
-        angle = 25,
-        hjust = 1
+        angle = if (
+          length(data$month_breaks) > 6L
+        ) 25 else 0,
+
+        hjust = if (
+          length(data$month_breaks) > 6L
+        ) 1 else 0.5
       )
     )
 }
@@ -661,11 +676,104 @@ plot_monthly_completions <- function(
 
     theme(
       axis.text.x = element_text(
-        angle = 25,
-        hjust = 1
+        angle = if (
+          length(data$month_breaks) > 6L
+        ) 25 else 0,
+
+        hjust = if (
+          length(data$month_breaks) > 6L
+        ) 1 else 0.5
       )
     )
 }
+
+
+# --------------------------------------------------
+# 7. Display charts or localized empty-state message
+# --------------------------------------------------
+
+show_stats_plot <- function(
+    plot,
+    lang = "en"
+) {
+
+  if (is.null(plot)) {
+
+    cat(
+      '\n<p class="stats-empty">',
+      m_text("empty_chart", lang),
+      '</p>\n\n',
+      sep = ""
+    )
+
+  } else {
+
+    print(plot)
+
+  }
+}
+
+
+# --------------------------------------------------
+# 8. Display interactive statistics charts
+# --------------------------------------------------
+
+show_interactive_stats_plot <- function(
+    plot,
+    lang = "en",
+    dark = FALSE,
+    width = 8.5,
+    height = 3.3
+) {
+
+  if (is.null(plot)) {
+    return(htmltools::tags$p(
+      class = "stats-empty",
+      m_text("empty_chart", lang)
+    ))
+  }
+
+  palette <- stats_palette(dark)
+
+  girafe(
+    ggobj = plot,
+    width_svg = width,
+    height_svg = height,
+    options = list(
+
+      opts_hover(
+        css = "opacity: 0.75;"
+      ),
+
+      opts_tooltip(
+        css = paste0(
+          "background-color:", palette$background, ";",
+          "color:", palette$text, ";",
+          "border:1px solid ", palette$grid, ";",
+          "border-radius:8px;",
+          "padding:10px 14px;",
+          "font-family:sans-serif;",
+          "font-size:13px;",
+          "line-height:1.5;",
+          "white-space:pre-line;",
+          "box-shadow:0 4px 12px rgba(0,0,0,0.12);"
+        ),
+        opacity = 1
+      ),
+
+      opts_toolbar(
+        hidden = c("zoom", "selection", "save")
+      ),
+
+      opts_sizing(
+        rescale = TRUE,
+        width = 1
+      )
+
+    )
+  )
+}
+
 
 # --------------------------------------------------
 # 9. Cumulative reading chart
@@ -766,93 +874,334 @@ plot_cumulative_reading <- function(
 
     stats_theme(dark)
 }
+
+
 # --------------------------------------------------
-# 7. Display static charts or localized empty state
+# 10. Reading calendar data
 # --------------------------------------------------
 
-show_stats_plot <- function(
-    plot,
-    lang = "en"
-) {
+prepare_reading_calendar <- function(data) {
 
-  if (is.null(plot)) {
-
-    cat(
-      '\n<p class="stats-empty">',
-      m_text("empty_chart", lang),
-      '</p>\n\n',
-      sep = ""
-    )
-
-  } else {
-
-    print(plot)
-
+  if (nrow(data$daily_reading) == 0) {
+    return(NULL)
   }
+
+  calendar_end <- Sys.Date()
+
+  current_week <- lubridate::floor_date(
+    calendar_end,
+    unit = "week",
+    week_start = 1
+  )
+
+  calendar_start <- current_week - 12L * 7L
+
+  tibble(
+    date = seq.Date(
+      calendar_start,
+      current_week + 6L,
+      by = "day"
+    )
+  ) |>
+    left_join(
+      data$daily_reading,
+      by = "date"
+    ) |>
+    mutate(
+
+      recorded = date %in% data$recorded_dates,
+
+      week = lubridate::floor_date(
+        date,
+        unit = "week",
+        week_start = 1
+      ),
+
+      weekday = lubridate::wday(
+        date,
+        week_start = 1
+      ),
+
+      reading_state = case_when(
+        date > calendar_end ~ "future",
+        !recorded ~ "unrecorded",
+        is.na(pages_read) ~ "unknown",
+        pages_read == 0 ~ "zero",
+        pages_read > 0 ~ "positive",
+        TRUE ~ "unknown"
+      )
+
+    )
 }
 
 
 # --------------------------------------------------
-# 8. Display interactive statistics charts
+# 11. Reading calendar heatmap
 # --------------------------------------------------
 
-show_interactive_stats_plot <- function(
-    plot,
+plot_reading_calendar <- function(
+    data,
     lang = "en",
-    dark = FALSE,
-    width = 8.5,
-    height = 3.3
+    dark = FALSE
 ) {
 
-  if (is.null(plot)) {
+  calendar <- prepare_reading_calendar(data)
 
-    return(
-      htmltools::tags$p(
-        class = "stats-empty",
-        m_text("empty_chart", lang)
-      )
-    )
-
+  if (is.null(calendar)) {
+    return(NULL)
   }
 
   palette <- stats_palette(dark)
 
-  girafe(
-    ggobj = plot,
-    width_svg = width,
-    height_svg = height,
+  # Calendar-specific color palettes
 
-    options = list(
+  if (dark) {
 
-      opts_hover(
-        css = "opacity: 0.75;"
+    unrecorded_fill <- "#29322d"
+    unknown_fill <- "#626b64"
+    zero_fill <- "#405247"
+    low_fill <- "#506e58"
+    high_fill <- "#c2dfbd"
+
+  } else {
+
+    unrecorded_fill <- "#e9e5df"
+    unknown_fill <- "#b3b5b0"
+    zero_fill <- "#cbd6c9"
+    low_fill <- "#a9c1a4"
+    high_fill <- "#304a40"
+
+  }
+
+  # Localized weekday labels
+
+  weekday_labels <- if (lang == "fr") {
+
+    c(
+      "Lun.",
+      "Mar.",
+      "Mer.",
+      "Jeu.",
+      "Ven.",
+      "Sam.",
+      "Dim."
+    )
+
+  } else {
+
+    c(
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    )
+
+  }
+
+  # Prepare localized tooltips
+
+  plot_data <- calendar |>
+    filter(reading_state != "future") |>
+    mutate(
+
+      activity_label = case_when(
+
+        reading_state == "unrecorded" ~
+          if (lang == "fr") {
+            "Aucune entrée"
+          } else {
+            "No entry"
+          },
+
+        reading_state == "unknown" ~
+          if (lang == "fr") {
+            "Nombre de pages inconnu"
+          } else {
+            "Unknown page count"
+          },
+
+        TRUE ~ paste0(
+          if (lang == "fr") {
+            "Pages consignées : "
+          } else {
+            "Pages logged: "
+          },
+          m_number(pages_read, lang)
+        )
+
       ),
 
-      opts_tooltip(
-        css = paste0(
-          "background-color:", palette$background, ";",
-          "color:", palette$text, ";",
-          "border:1px solid ", palette$grid, ";",
-          "border-radius:8px;",
-          "padding:10px 14px;",
-          "font-family:sans-serif;",
-          "font-size:13px;",
-          "line-height:1.5;",
-          "white-space:pre-line;",
-          "box-shadow:0 4px 12px rgba(0,0,0,0.12);"
-        ),
-        opacity = 1
+      tooltip = paste0(
+        m_date(date, lang, style = "short"),
+        "\n",
+        activity_label
       ),
 
-      opts_toolbar(
-        hidden = c("zoom", "selection", "save")
+      data_id = as.character(date)
+
+    )
+
+  # Separate non-positive and positive reading dates
+
+  neutral_data <- plot_data |>
+    filter(reading_state != "positive") |>
+    mutate(
+      tile_fill = case_when(
+        reading_state == "unrecorded" ~
+          unrecorded_fill,
+        reading_state == "unknown" ~
+          unknown_fill,
+        reading_state == "zero" ~
+          zero_fill
+      )
+    )
+
+  positive_data <- plot_data |>
+    filter(reading_state == "positive")
+
+  # Label every second week
+
+  week_breaks <- sort(
+    unique(calendar$week)
+  )
+
+  week_breaks <- week_breaks[
+    seq.int(
+      1L,
+      length(week_breaks),
+      by = 2L
+    )
+  ]
+
+  # Establish a positive reading scale
+
+  max_pages <- max(
+    c(1L, positive_data$pages_read),
+    na.rm = TRUE
+  )
+
+  # Construct the calendar
+
+  ggplot() +
+
+    geom_tile_interactive(
+      data = neutral_data,
+      aes(
+        x = week,
+        y = weekday,
+        tooltip = tooltip,
+        data_id = data_id
+      ),
+      fill = neutral_data$tile_fill,
+      width = 6.2,
+      height = 0.88
+    ) +
+
+    geom_tile_interactive(
+      data = positive_data,
+      aes(
+        x = week,
+        y = weekday,
+        fill = pages_read,
+        tooltip = tooltip,
+        data_id = data_id
+      ),
+      width = 6.2,
+      height = 0.88
+    ) +
+
+    scale_fill_gradient(
+      low = low_fill,
+      high = high_fill,
+      limits = c(0, max_pages),
+
+      breaks = scales::breaks_pretty(n = 4),
+
+      name = if (lang == "fr") {
+        "Pages consignées"
+      } else {
+        "Pages logged"
+      },
+
+      labels = function(x) {
+        m_number(x, lang)
+      },
+
+      guide = guide_colourbar(
+        direction = "horizontal",
+        title.position = "top",
+        title.hjust = 0.5,
+        barwidth = grid::unit(3.2, "inches"),
+        barheight = grid::unit(0.14, "inches")
+      )
+    ) +
+
+    scale_x_date(
+      breaks = week_breaks,
+      labels = function(x) {
+        m_date(x, lang, style = "short")
+      },
+      limits = range(calendar$week) + c(-4, 4),
+      expand = expansion(mult = 0)
+    ) +
+
+    scale_y_reverse(
+      breaks = 1:7,
+      labels = weekday_labels,
+      limits = c(7.5, 0.5),
+      expand = expansion(mult = 0)
+    ) +
+
+    labs(
+      x = NULL,
+      y = NULL
+    ) +
+
+    stats_theme(dark) +
+
+    theme(
+
+      panel.grid = element_blank(),
+
+      axis.text.x = element_text(
+        size = 11
       ),
 
-      opts_sizing(
-        rescale = TRUE,
-        width = 1
+      axis.text.y = element_text(
+        size = 11
+      ),
+
+      legend.position = "bottom",
+
+      legend.title = element_text(
+        color = palette$text,
+        size = 11
+      ),
+
+      legend.text = element_text(
+        color = palette$muted,
+        size = 10
+      ),
+
+      legend.background = element_rect(
+        fill = palette$background,
+        color = NA
+      ),
+
+      legend.key = element_rect(
+        fill = palette$background,
+        color = NA
+      ),
+
+      legend.margin = margin(
+        t = 6,
+        r = 0,
+        b = 0,
+        l = 0
       )
 
     )
-  )
 }

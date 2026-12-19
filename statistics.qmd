@@ -167,6 +167,43 @@ show_interactive_stats_plot(
 
 :::
 
+## Reading Calendar
+
+Daily reading activity for the current week and the preceding twelve weeks. The colour scale indicates the number of pages logged. Hover over a date for details. Dates without entries do not necessarily indicate an absence of reading.
+
+::: {.stats-chart .stats-chart--light}
+
+```{r}
+#| echo: false
+#| warning: false
+
+show_interactive_stats_plot(
+  plot_reading_calendar(stats, lang, dark = FALSE),
+  lang = lang,
+  dark = FALSE,
+  width = 8.5,
+  height = 3.5
+)
+```
+
+:::
+
+::: {.stats-chart .stats-chart--dark}
+
+```{r}
+#| echo: false
+#| warning: false
+
+show_interactive_stats_plot(
+  plot_reading_calendar(stats, lang, dark = TRUE),
+  lang = lang,
+  dark = TRUE,
+  width = 8.5,
+  height = 3.5
+)
+```
+
+:::
 
 ## Monthly Reading
 
