@@ -1,4 +1,5 @@
 library(tidyverse)
+library(ggiraph)
 
 # ==================================================
 # MARGINALIA — STATISTICS HELPERS
@@ -210,6 +211,7 @@ prepare_statistics <- function() {
   }
 
   # Monthly pages recorded
+
   monthly_reading <- tibble(
     month = month_sequence
   ) |>
@@ -239,6 +241,7 @@ prepare_statistics <- function() {
     )
 
   # Books completed each month
+
   completed_by_month <- tibble(
     month = month_sequence
   ) |>
@@ -401,12 +404,31 @@ plot_daily_reading <- function(
 
   palette <- stats_palette(dark)
 
+  plot_data <- data$recent_reading |>
+    mutate(
+      tooltip = paste0(
+        m_date(date, lang, style = "short"),
+        "\n",
+        if (lang == "fr") {
+          "Pages consignées : "
+        } else {
+          "Pages logged: "
+        },
+        m_number(pages_read, lang)
+      ),
+      data_id = as.character(date)
+    )
+
   ggplot(
-    data$recent_reading,
+    plot_data,
     aes(x = date, y = pages_read)
   ) +
 
-    geom_col(
+    geom_col_interactive(
+      aes(
+        tooltip = tooltip,
+        data_id = data_id
+      ),
       fill = palette$accent,
       width = 0.72
     ) +
@@ -457,12 +479,31 @@ plot_monthly_reading <- function(
 
   palette <- stats_palette(dark)
 
+  plot_data <- data$monthly_reading |>
+    mutate(
+      tooltip = paste0(
+        m_date(month, lang, style = "month"),
+        "\n",
+        if (lang == "fr") {
+          "Pages consignées : "
+        } else {
+          "Pages logged: "
+        },
+        m_number(pages_read, lang)
+      ),
+      data_id = as.character(month)
+    )
+
   ggplot(
-    data$monthly_reading,
+    plot_data,
     aes(x = month, y = pages_read)
   ) +
 
-    geom_col(
+    geom_col_interactive(
+      aes(
+        tooltip = tooltip,
+        data_id = data_id
+      ),
       fill = palette$accent,
       width = 20
     ) +
@@ -525,12 +566,31 @@ plot_monthly_completions <- function(
     na.rm = TRUE
   )
 
+  plot_data <- data$completed_by_month |>
+    mutate(
+      tooltip = paste0(
+        m_date(month, lang, style = "month"),
+        "\n",
+        if (lang == "fr") {
+          "Livres terminés : "
+        } else {
+          "Books completed: "
+        },
+        m_number(books_finished, lang)
+      ),
+      data_id = as.character(month)
+    )
+
   ggplot(
-    data$completed_by_month,
+    plot_data,
     aes(x = month, y = books_finished)
   ) +
 
-    geom_col(
+    geom_col_interactive(
+      aes(
+        tooltip = tooltip,
+        data_id = data_id
+      ),
       fill = palette$accent,
       width = 20
     ) +
@@ -575,7 +635,7 @@ plot_monthly_completions <- function(
 
 
 # --------------------------------------------------
-# 7. Display charts or localized empty-state message
+# 7. Display static charts or localized empty state
 # --------------------------------------------------
 
 show_stats_plot <- function(
@@ -597,4 +657,70 @@ show_stats_plot <- function(
     print(plot)
 
   }
+}
+
+
+# --------------------------------------------------
+# 8. Display interactive statistics charts
+# --------------------------------------------------
+
+show_interactive_stats_plot <- function(
+    plot,
+    lang = "en",
+    dark = FALSE,
+    width = 8.5,
+    height = 3.3
+) {
+
+  if (is.null(plot)) {
+
+    return(
+      htmltools::tags$p(
+        class = "stats-empty",
+        m_text("empty_chart", lang)
+      )
+    )
+
+  }
+
+  palette <- stats_palette(dark)
+
+  girafe(
+    ggobj = plot,
+    width_svg = width,
+    height_svg = height,
+
+    options = list(
+
+      opts_hover(
+        css = "opacity: 0.75;"
+      ),
+
+      opts_tooltip(
+        css = paste0(
+          "background-color:", palette$background, ";",
+          "color:", palette$text, ";",
+          "border:1px solid ", palette$grid, ";",
+          "border-radius:8px;",
+          "padding:10px 14px;",
+          "font-family:sans-serif;",
+          "font-size:13px;",
+          "line-height:1.5;",
+          "white-space:pre-line;",
+          "box-shadow:0 4px 12px rgba(0,0,0,0.12);"
+        ),
+        opacity = 1
+      ),
+
+      opts_toolbar(
+        hidden = c("zoom", "selection", "save")
+      ),
+
+      opts_sizing(
+        rescale = TRUE,
+        width = 1
+      )
+
+    )
+  )
 }

@@ -108,15 +108,11 @@ Le nombre de pages consignées chaque jour au cours des 30 derniers jours de l'h
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Nombre de pages consignées chaque jour au cours de la période de lecture récente."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_daily_reading(stats, lang, dark = FALSE),
-  lang
+  lang = lang,
+  dark = FALSE
 )
 ```
 
@@ -127,15 +123,11 @@ show_stats_plot(
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Nombre de pages consignées chaque jour au cours de la période de lecture récente."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_daily_reading(stats, lang, dark = TRUE),
-  lang
+  lang = lang,
+  dark = TRUE
 )
 ```
 
@@ -150,15 +142,11 @@ Le nombre total de pages consignées au carnet chaque mois, pour les douze derni
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Nombre total de pages consignées au carnet chaque mois."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_monthly_reading(stats, lang, dark = FALSE),
-  lang
+  lang = lang,
+  dark = FALSE
 )
 ```
 
@@ -169,15 +157,11 @@ show_stats_plot(
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Nombre total de pages consignées au carnet chaque mois."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_monthly_reading(stats, lang, dark = TRUE),
-  lang
+  lang = lang,
+  dark = TRUE
 )
 ```
 
@@ -192,15 +176,11 @@ Le nombre de livres que j'ai terminés chaque mois, selon les dates de fin de le
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Nombre de livres terminés chaque mois."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_monthly_completions(stats, lang, dark = FALSE),
-  lang
+  lang = lang,
+  dark = FALSE
 )
 ```
 
@@ -211,15 +191,11 @@ show_stats_plot(
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Nombre de livres terminés chaque mois."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_monthly_completions(stats, lang, dark = TRUE),
-  lang
+  lang = lang,
+  dark = TRUE
 )
 ```
 

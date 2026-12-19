@@ -108,15 +108,11 @@ Pages recorded each day within the most recent 30 days of available reading hist
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Daily pages logged during the most recent available reading period."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_daily_reading(stats, lang, dark = FALSE),
-  lang
+  lang = lang,
+  dark = FALSE
 )
 ```
 
@@ -127,15 +123,11 @@ show_stats_plot(
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Daily pages logged during the most recent available reading period."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_daily_reading(stats, lang, dark = TRUE),
-  lang
+  lang = lang,
+  dark = TRUE
 )
 ```
 
@@ -150,15 +142,11 @@ Total pages recorded in daily reading logs each month, covering up to the most r
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Monthly totals of pages recorded through daily reading logs."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_monthly_reading(stats, lang, dark = FALSE),
-  lang
+  lang = lang,
+  dark = FALSE
 )
 ```
 
@@ -169,15 +157,11 @@ show_stats_plot(
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Monthly totals of pages recorded through daily reading logs."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_monthly_reading(stats, lang, dark = TRUE),
-  lang
+  lang = lang,
+  dark = TRUE
 )
 ```
 
@@ -192,15 +176,11 @@ Number of books finished in each month, based on the completion dates recorded i
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Number of books completed each month."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_monthly_completions(stats, lang, dark = FALSE),
-  lang
+  lang = lang,
+  dark = FALSE
 )
 ```
 
@@ -211,15 +191,11 @@ show_stats_plot(
 ```{r}
 #| echo: false
 #| warning: false
-#| results: asis
-#| fig-width: 8.5
-#| fig-height: 3.3
-#| fig-align: center
-#| fig-alt: "Number of books completed each month."
 
-show_stats_plot(
+show_interactive_stats_plot(
   plot_monthly_completions(stats, lang, dark = TRUE),
-  lang
+  lang = lang,
+  dark = TRUE
 )
 ```
 
