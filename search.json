@@ -11,14 +11,14 @@
     "href": "statistics.html#reading-overview",
     "title": "Reading Statistics",
     "section": "Reading Overview",
-    "text": "Reading Overview\n\n\n1\nCurrently reading\n\n\n5\nBooks completed\n\n\n1,514\nPages in completed books\n\n\n694\nPages logged by date"
+    "text": "Reading Overview\n\n\n1\nCurrently reading\n\n\n5\nBooks completed\n\n\n1,514\nPages in completed books\n\n\n767\nPages logged by date"
   },
   {
     "objectID": "statistics.html#reading-habits",
     "href": "statistics.html#reading-habits",
     "title": "Reading Statistics",
     "section": "Reading Habits",
-    "text": "Reading Habits\n\n\n18\nDays with logged reading\n\n\n23.1\nAvg. pages per calendar day\n\n\n38.6\nAvg. pages per reading day\n\n\n\nDaily averages are calculated from the first to the latest recorded reading date. Dates without entries are treated as zero for these calculations, although an unlogged day does not necessarily mean no reading occurred.\nCompleted-book page counts and daily page logs are separate measures and should not be added together."
+    "text": "Reading Habits\n\n\n19\nDays with logged reading\n\n\n24.7\nAvg. pages per calendar day\n\n\n40.4\nAvg. pages per reading day\n\n\n\nDaily averages are calculated from the first to the latest recorded reading date. Dates without entries are treated as zero for these calculations, although an unlogged day does not necessarily mean no reading occurred.\nCompleted-book page counts and daily page logs are separate measures and should not be added together."
   },
   {
     "objectID": "statistics.html#recent-reading-activity",
@@ -53,14 +53,14 @@
     "href": "index.html#reading-at-a-glance",
     "title": "Marginalia",
     "section": "Reading at a Glance",
-    "text": "Reading at a Glance\n\n\n1\nCurrently reading\n\n\n5\nBooks completed\n\n\n694\nPages logged"
+    "text": "Reading at a Glance\n\n\n1\nCurrently reading\n\n\n5\nBooks completed\n\n\n767\nPages logged"
   },
   {
     "objectID": "index.html#currently-reading",
     "href": "index.html#currently-reading",
     "title": "Marginalia",
     "section": "Currently Reading",
-    "text": "Currently Reading\n\n\n\n\n\n\n\n\n\n\nCURRENTLY READING\n\nThe Things They Carried\n\nTim O'Brien\n\n\n\n\nPage 89 of 246 · 36.2%"
+    "text": "Currently Reading\n\n\n\n\n\n\n\n\n\n\nCURRENTLY READING\n\nThe Things They Carried\n\nTim O'Brien\n\n\n\n\nPage 162 of 246 · 65.9%"
   },
   {
     "objectID": "index.html#recently-completed",
@@ -172,7 +172,7 @@
     "href": "books/B013.html",
     "title": "The Things They Carried",
     "section": "",
-    "text": "READING DETAILS\n\n\nStatus\nReading\n\n\nLength\n246 pages\n\n\nStarted\nDecember 17, 2026\n\n\nFinished\nNot recorded\n\n\nLast recorded page\n89\n\n\nReading progress\n36.2%"
+    "text": "READING DETAILS\n\n\nStatus\nReading\n\n\nLength\n246 pages\n\n\nStarted\nDecember 17, 2026\n\n\nFinished\nNot recorded\n\n\nLast recorded page\n162\n\n\nReading progress\n65.9%"
   },
   {
     "objectID": "books/B013.html#my-reflections",
@@ -186,7 +186,7 @@
     "href": "books/B013.html#reading-history",
     "title": "The Things They Carried",
     "section": "Reading History",
-    "text": "Reading History\n\n\n\n\n\nDate\nPages Read\nPage Reached\n\n\n\n\n2026-12-17\n31\n31\n\n\n2026-12-18\n58\n89"
+    "text": "Reading History\n\n\n\n\n\nDate\nPages Read\nPage Reached\n\n\n\n\n2026-12-17\n31\n31\n\n\n2026-12-18\n58\n89\n\n\n2026-12-19\n73\n162"
   },
   {
     "objectID": "books/B006.html",
