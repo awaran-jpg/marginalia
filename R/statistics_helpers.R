@@ -1118,7 +1118,7 @@ plot_reading_calendar <- function(
       high = high_fill,
       limits = c(0, max_pages),
 
-      breaks = scales::breaks_pretty(n = 4),
+      breaks = scales::breaks_pretty(n = 7),
 
       name = if (lang == "fr") {
         "Pages consignées"
