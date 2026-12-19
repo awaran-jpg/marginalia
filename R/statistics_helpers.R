@@ -225,6 +225,10 @@ prepare_statistics <- function() {
         ) |>
         group_by(month) |>
         summarise(
+          reading_days = sum(
+            pages_read > 0,
+            na.rm = TRUE
+          ),
           pages_read = sum(
             pages_read,
             na.rm = TRUE
@@ -236,6 +240,10 @@ prepare_statistics <- function() {
     mutate(
       pages_read = replace_na(
         pages_read,
+        0L
+      ),
+      reading_days = replace_na(
+        reading_days,
         0L
       )
     )
@@ -257,9 +265,15 @@ prepare_statistics <- function() {
             "month"
           )
         ) |>
-        count(
-          month,
-          name = "books_finished"
+        arrange(date_finished, title) |>
+        group_by(month) |>
+        summarise(
+          books_finished = n(),
+          book_titles = paste(
+            title,
+            collapse = "\n"
+          ),
+          .groups = "drop"
         ),
       by = "month"
     ) |>
@@ -267,8 +281,14 @@ prepare_statistics <- function() {
       books_finished = replace_na(
         books_finished,
         0L
+      ),
+      book_titles = replace_na(
+        book_titles,
+        ""
       )
     )
+
+
 
   # ------------------------------------------------
   # Return all shared statistics
@@ -462,7 +482,6 @@ plot_daily_reading <- function(
     stats_theme(dark)
 }
 
-
 # --------------------------------------------------
 # 5. Monthly reading chart
 # --------------------------------------------------
@@ -489,7 +508,14 @@ plot_monthly_reading <- function(
         } else {
           "Pages logged: "
         },
-        m_number(pages_read, lang)
+        m_number(pages_read, lang),
+        "\n",
+        if (lang == "fr") {
+          "Journées de lecture : "
+        } else {
+          "Reading days: "
+        },
+        m_number(reading_days, lang)
       ),
       data_id = as.character(month)
     )
@@ -576,7 +602,15 @@ plot_monthly_completions <- function(
         } else {
           "Books completed: "
         },
-        m_number(books_finished, lang)
+        m_number(books_finished, lang),
+        if_else(
+          book_titles == "",
+          "",
+          paste0(
+            "\n\n",
+            book_titles
+          )
+        )
       ),
       data_id = as.character(month)
     )
