@@ -11,14 +11,14 @@
     "href": "statistics.html#reading-overview",
     "title": "Reading Statistics",
     "section": "Reading Overview",
-    "text": "Reading Overview\n\n\n1\nCurrently reading\n\n\n4\nBooks completed\n\n\n1,171\nPages in completed books\n\n\n532\nPages logged by date"
+    "text": "Reading Overview\n\n\n1\nCurrently reading\n\n\n5\nBooks completed\n\n\n1,514\nPages in completed books\n\n\n694\nPages logged by date"
   },
   {
     "objectID": "statistics.html#reading-habits",
     "href": "statistics.html#reading-habits",
     "title": "Reading Statistics",
     "section": "Reading Habits",
-    "text": "Reading Habits\n\n\n13\nDays with logged reading\n\n\n23.1\nAvg. pages per calendar day\n\n\n40.9\nAvg. pages per reading day\n\n\n\nDaily averages are calculated from the first to the latest recorded reading date. Dates without entries are treated as zero for these calculations, although an unlogged day does not necessarily mean no reading occurred.\nCompleted-book page counts and daily page logs are separate measures and should not be added together."
+    "text": "Reading Habits\n\n\n18\nDays with logged reading\n\n\n23.1\nAvg. pages per calendar day\n\n\n38.6\nAvg. pages per reading day\n\n\n\nDaily averages are calculated from the first to the latest recorded reading date. Dates without entries are treated as zero for these calculations, although an unlogged day does not necessarily mean no reading occurred.\nCompleted-book page counts and daily page logs are separate measures and should not be added together."
   },
   {
     "objectID": "statistics.html#recent-reading-activity",
@@ -53,21 +53,21 @@
     "href": "index.html#reading-at-a-glance",
     "title": "Marginalia",
     "section": "Reading at a Glance",
-    "text": "Reading at a Glance\n\n\n1\nCurrently reading\n\n\n4\nBooks completed\n\n\n532\nPages logged"
+    "text": "Reading at a Glance\n\n\n1\nCurrently reading\n\n\n5\nBooks completed\n\n\n694\nPages logged"
   },
   {
     "objectID": "index.html#currently-reading",
     "href": "index.html#currently-reading",
     "title": "Marginalia",
     "section": "Currently Reading",
-    "text": "Currently Reading\n\n\n\n\n\n\n\n\n\n\nCURRENTLY READING\n\nL'avalée des avalés\n\nRéjean Ducharme\n\n\n\n\nPage 270 of 343 · 78.7%"
+    "text": "Currently Reading\n\n\n\n\n\n\n\n\n\n\nCURRENTLY READING\n\nThe Things They Carried\n\nTim O'Brien\n\n\n\n\nPage 89 of 246 · 36.2%"
   },
   {
     "objectID": "index.html#recently-completed",
     "href": "index.html#recently-completed",
     "title": "Marginalia",
     "section": "Recently Completed",
-    "text": "Recently Completed\n\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nBrooklyn\n\nColm Tóibín\nFinished December 2, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nVolkswagen Blues\n\nJacques Poulin\nFinished November 18, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nThe Argumentative Indian: Writings on Indian History, Culture and Identity\n\nAmartya Sen\nFinished October 28, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nSilence\n\nShūsaku Endō\nFinished September 25, 2026\n\n\n\n\n\n\nView the full library"
+    "text": "Recently Completed\n\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nL'avalée des avalés\n\nRéjean Ducharme\nFinished December 17, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nBrooklyn\n\nColm Tóibín\nFinished December 2, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nVolkswagen Blues\n\nJacques Poulin\nFinished November 18, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nThe Argumentative Indian: Writings on Indian History, Culture and Identity\n\nAmartya Sen\nFinished October 28, 2026\n\n\n\n\n\n\n\n\n\nCOMPLETED\n\nSilence\n\nShūsaku Endō\nFinished September 25, 2026\n\n\n\n\n\n\nView the full library"
   },
   {
     "objectID": "books/B009.html",
@@ -172,7 +172,7 @@
     "href": "books/B013.html",
     "title": "The Things They Carried",
     "section": "",
-    "text": "READING DETAILS\n\n\nStatus\nWant to Read\n\n\nLength\nNot recorded\n\n\nStarted\nNot recorded\n\n\nFinished\nNot recorded"
+    "text": "READING DETAILS\n\n\nStatus\nReading\n\n\nLength\n246 pages\n\n\nStarted\nDecember 17, 2026\n\n\nFinished\nNot recorded\n\n\nLast recorded page\n89\n\n\nReading progress\n36.2%"
   },
   {
     "objectID": "books/B013.html#my-reflections",
@@ -186,7 +186,7 @@
     "href": "books/B013.html#reading-history",
     "title": "The Things They Carried",
     "section": "Reading History",
-    "text": "Reading History"
+    "text": "Reading History\n\n\n\n\n\nDate\nPages Read\nPage Reached\n\n\n\n\n2026-12-17\n31\n31\n\n\n2026-12-18\n58\n89"
   },
   {
     "objectID": "books/B006.html",
@@ -340,7 +340,7 @@
     "href": "books/lavalee-des-avales.html",
     "title": "L’avalée des avalés",
     "section": "",
-    "text": "READING DETAILS\n\n\nStatus\nReading\n\n\nLength\n343 pages\n\n\nStarted\nNovember 19, 2026\n\n\nFinished\nNot recorded\n\n\nLast recorded page\n270\n\n\nReading progress\n78.7%"
+    "text": "READING DETAILS\n\n\nStatus\nFinished\n\n\nLength\n343 pages\n\n\nStarted\nNovember 19, 2026\n\n\nFinished\nDecember 17, 2026\n\n\nLast recorded page\n343\n\n\nReading progress\n100%"
   },
   {
     "objectID": "books/lavalee-des-avales.html#my-reflections",
@@ -354,7 +354,7 @@
     "href": "books/lavalee-des-avales.html#reading-history",
     "title": "L’avalée des avalés",
     "section": "Reading History",
-    "text": "Reading History\nThe following table records my reading progress through this book.\n\n\n\n\n\nDate\nPages Read\nPage Reached\n\n\n\n\n2026-11-19\n34\n34\n\n\n2026-11-21\n32\n66\n\n\n2026-11-22\n44\n110\n\n\n2026-11-23\n20\n130\n\n\n2026-12-04\n46\n176\n\n\n2026-12-05\n46\n222\n\n\n2026-12-08\n11\n233\n\n\n2026-12-11\n37\n270"
+    "text": "Reading History\nThe following table records my reading progress through this book.\n\n\n\n\n\nDate\nPages Read\nPage Reached\n\n\n\n\n2026-11-19\n34\n34\n\n\n2026-11-21\n32\n66\n\n\n2026-11-22\n44\n110\n\n\n2026-11-23\n20\n130\n\n\n2026-12-04\n46\n176\n\n\n2026-12-05\n46\n222\n\n\n2026-12-08\n11\n233\n\n\n2026-12-11\n37\n270\n\n\n2026-12-14\n15\n285\n\n\n2026-12-15\n16\n301\n\n\n2026-12-16\n20\n321\n\n\n2026-12-17\n22\n343"
   },
   {
     "objectID": "books/B008.html",
