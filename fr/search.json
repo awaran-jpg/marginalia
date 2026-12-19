@@ -28,6 +28,20 @@
     "text": "Lectures récentes\nLe nombre de pages consignées chaque jour au cours des 30 derniers jours de l’historique disponible."
   },
   {
+    "objectID": "statistics.html#lectures-cumulées",
+    "href": "statistics.html#lectures-cumulées",
+    "title": "Statistiques de lecture",
+    "section": "Lectures cumulées",
+    "text": "Lectures cumulées\nLe nombre cumulatif de pages consignées depuis le début de l’historique de lecture."
+  },
+  {
+    "objectID": "statistics.html#calendrier-de-lecture",
+    "href": "statistics.html#calendrier-de-lecture",
+    "title": "Statistiques de lecture",
+    "section": "Calendrier de lecture",
+    "text": "Calendrier de lecture\nL’activité de lecture quotidienne pour la semaine en cours et les douze semaines précédentes. L’échelle de couleurs indique le nombre de pages consignées. Survolez une date pour en connaître les détails. Les journées sans entrée ne correspondent pas nécessairement à des journées sans lecture."
+  },
+  {
     "objectID": "statistics.html#lectures-par-mois",
     "href": "statistics.html#lectures-par-mois",
     "title": "Statistiques de lecture",

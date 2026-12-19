@@ -28,6 +28,20 @@
     "text": "Recent Reading Activity\nPages recorded each day within the most recent 30 days of available reading history."
   },
   {
+    "objectID": "statistics.html#cumulative-reading",
+    "href": "statistics.html#cumulative-reading",
+    "title": "Reading Statistics",
+    "section": "Cumulative Reading",
+    "text": "Cumulative Reading\nThe running total of pages logged since the beginning of the recorded reading history."
+  },
+  {
+    "objectID": "statistics.html#reading-calendar",
+    "href": "statistics.html#reading-calendar",
+    "title": "Reading Statistics",
+    "section": "Reading Calendar",
+    "text": "Reading Calendar\nDaily reading activity for the current week and the preceding twelve weeks. The colour scale indicates the number of pages logged. Hover over a date for details. Dates without entries do not necessarily indicate an absence of reading."
+  },
+  {
     "objectID": "statistics.html#monthly-reading",
     "href": "statistics.html#monthly-reading",
     "title": "Reading Statistics",

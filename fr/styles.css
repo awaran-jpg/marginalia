@@ -1179,7 +1179,7 @@ table.dataTable .library-book-link:hover {
 
 .stats-intro {
   max-width: 690px;
-  margin: 0.5rem 0 2rem;
+  margin: 0.5rem 0 1.6rem;
 }
 
 .stats-intro p {
@@ -1196,12 +1196,12 @@ table.dataTable .library-book-link:hover {
   display: grid;
   grid-template-columns:
     repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.25rem 0 2rem;
+  gap: 0.85rem;
+  margin: 1.1rem 0 1.75rem;
 }
 
 .stats-summary-card {
-  padding: 1.6rem;
+  padding: 1.35rem;
   background: var(--m-surface);
   border: 1px solid var(--m-border);
   border-radius: 14px;
@@ -1220,7 +1220,7 @@ table.dataTable .library-book-link:hover {
   font-weight: 500;
   line-height: 1.1;
 
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.65rem;
 }
 
 .stats-summary-card p {
@@ -1237,12 +1237,12 @@ table.dataTable .library-book-link:hover {
   display: grid;
   grid-template-columns:
     repeat(3, minmax(0, 1fr));
-  gap: 1rem;
-  margin: 1.25rem 0 1.5rem;
+  gap: 0.85rem;
+  margin: 1.1rem 0 1.35rem;
 }
 
 .stats-average-card {
-  padding: 1.3rem;
+  padding: 1.15rem;
   background: var(--m-surface-soft);
   border: 1px solid var(--m-border);
   border-radius: 12px;
@@ -1276,7 +1276,7 @@ table.dataTable .library-book-link:hover {
 .stats-note {
   max-width: 760px;
   padding: 0.9rem 1.2rem;
-  margin: 1.5rem 0 2rem;
+  margin: 1.25rem 0 1.75rem;
 
   border-left: 3px solid var(--m-accent);
   background: var(--m-surface-soft);
@@ -1300,7 +1300,7 @@ table.dataTable .library-book-link:hover {
 
 .stats-chart {
   width: 100%;
-  margin: 1.1rem 0 2.3rem;
+  margin: 0.9rem 0 1.8rem;
 }
 
 .stats-chart .cell-output-display {
@@ -1362,7 +1362,7 @@ body.quarto-dark .stats-chart--light {
   }
 
   .stats-chart {
-    margin-bottom: 1.7rem;
+    margin-bottom: 1.5rem;
   }
 }
 
