@@ -509,7 +509,7 @@ repair_marginalia_navigation <- function(
 
 
 # --------------------------------------------------
-# 8. Clean production build
+# 8. Clean production build with automatic recovery
 # --------------------------------------------------
 
 build_marginalia <- function() {
@@ -521,27 +521,100 @@ build_marginalia <- function() {
     file.exists("data/books.csv")
   )
 
-  # Preserve the existing rendered website
+  root <- normalizePath(".")
+  output <- file.path(root, "_site")
 
-  if (dir.exists("_site")) {
+  backup <- NULL
+  build_successful <- FALSE
+
+  # Preserve the previous website temporarily
+
+  if (dir.exists(output)) {
 
     backup <- tempfile(
       pattern = "marginalia-site-backup-",
-      tmpdir = dirname(normalizePath("."))
+      tmpdir = dirname(root)
     )
 
-    stopifnot(file.rename("_site", backup))
+    if (!file.rename(output, backup)) {
+      stop("Unable to preserve the previous build.")
+    }
 
-    message(
-      "Previous build backed up at: ",
-      backup
-    )
+    message("Previous build temporarily preserved.")
   }
+
+  # Clean up or restore the previous website on exit
+
+  on.exit({
+
+    if (build_successful) {
+
+      if (!is.null(backup) && dir.exists(backup)) {
+
+        unlink(
+          backup,
+          recursive = TRUE
+        )
+
+        if (dir.exists(backup)) {
+
+          warning(
+            "Temporary backup could not be removed: ",
+            backup
+          )
+
+        } else {
+
+          message("Temporary build backup removed.")
+
+        }
+      }
+
+    } else {
+
+      message("Build unsuccessful.")
+
+      if (!is.null(backup) && dir.exists(backup)) {
+
+        # Remove the incomplete new build
+
+        if (dir.exists(output)) {
+
+          unlink(
+            output,
+            recursive = TRUE
+          )
+        }
+
+        # Restore the previous website
+
+        if (!file.exists(output) &&
+            file.rename(backup, output)) {
+
+          message("Previous website successfully restored.")
+
+        } else {
+
+          warning(
+            "Automatic restoration failed. ",
+            "Previous website preserved at: ",
+            backup
+          )
+        }
+
+      } else {
+
+        message("No previous website was available to restore.")
+
+      }
+    }
+
+  }, add = TRUE)
 
   # Render both languages
 
   babelquarto::render_website(
-    project_path = normalizePath("."),
+    project_path = root,
     site_url = MARGINALIA_URL,
     preview = FALSE
   )
@@ -554,13 +627,16 @@ build_marginalia <- function() {
 
   validate_marginalia()
 
+  # Mark the build successful only after validation
+
+  build_successful <- TRUE
+
   message(
     "Production build ready for publication."
   )
 
   invisible(TRUE)
 }
-
 
 # --------------------------------------------------
 # 9. Git command helper
