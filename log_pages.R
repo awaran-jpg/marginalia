@@ -377,3 +377,112 @@ show_recent_reading <- function(n = 10L) {
   head(recent_reading, n)
 }
 
+delete_progress <- function(
+    id,
+    day = Sys.Date(),
+    save = FALSE
+) {
+
+  library(tidyverse)
+
+  # Read the existing datasets
+  books <- read_csv(
+    "data/books.csv",
+    show_col_types = FALSE
+  )
+
+  reading_log <- read_csv(
+    "data/reading_log.csv",
+    show_col_types = FALSE
+  )
+
+  # Validate inputs
+  if (!is.character(id) || length(id) != 1L || is.na(id)) {
+    stop("Enter a single book ID or title.")
+  }
+
+  if (!is.logical(save) || length(save) != 1L || is.na(save)) {
+    stop("save must be TRUE or FALSE.")
+  }
+
+  day <- as.Date(day)
+
+  if (length(day) != 1L || is.na(day)) {
+    stop("Enter a valid date.")
+  }
+
+  # Identify the book by ID or title
+  book <- books |>
+    filter(
+      tolower(book_id) == tolower(trimws(id)) |
+        tolower(title) == tolower(trimws(id))
+    )
+
+  if (nrow(book) != 1L) {
+    stop("Book ID or title not found or not unique.")
+  }
+
+  selected_id <- book$book_id
+
+  # Identify the entry to delete
+  entry <- reading_log |>
+    filter(
+      book_id == selected_id,
+      date == day
+    )
+
+  if (nrow(entry) == 0L) {
+    stop("No reading entry exists for this book on that date.")
+  }
+
+  if (nrow(entry) != 1L) {
+    stop("Duplicate entries detected. Inspect the reading log.")
+  }
+
+  # Protect completion records
+  if (
+    isTRUE(book$status == "Finished") &&
+    (
+      isTRUE(day == book$date_finished) ||
+      isTRUE(entry$page_reached == book$total_pages)
+    )
+  ) {
+    stop(
+      "This entry is associated with book completion. ",
+      "Review the book's completion status before deleting it."
+    )
+  }
+
+  # Preview the entry
+  message("Entry selected for deletion:")
+  print(entry)
+
+  if (!save) {
+    message("Preview only. No changes have been saved.")
+    return(invisible(entry))
+  }
+
+  # Remove only the selected entry
+  updated_log <- reading_log |>
+    filter(
+      !(book_id == selected_id & date == day)
+    )
+
+  # Verify that exactly one row has been removed
+  stopifnot(
+    nrow(updated_log) == nrow(reading_log) - 1L
+  )
+
+  # Save the corrected reading log
+  write_csv(updated_log, "data/reading_log.csv")
+
+  message(
+    "Reading entry deleted for ",
+    book$title,
+    " on ",
+    day,
+    "."
+  )
+
+  invisible(updated_log)
+}
