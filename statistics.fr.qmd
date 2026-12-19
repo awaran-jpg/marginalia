@@ -133,6 +133,40 @@ show_interactive_stats_plot(
 
 :::
 
+## Lectures cumulées
+
+Le nombre cumulatif de pages consignées depuis le début de l'historique de lecture.
+
+::: {.stats-chart .stats-chart--light}
+
+```{r}
+#| echo: false
+#| warning: false
+
+show_interactive_stats_plot(
+  plot_cumulative_reading(stats, lang, dark = FALSE),
+  lang = lang,
+  dark = FALSE
+)
+```
+
+:::
+
+::: {.stats-chart .stats-chart--dark}
+
+```{r}
+#| echo: false
+#| warning: false
+
+show_interactive_stats_plot(
+  plot_cumulative_reading(stats, lang, dark = TRUE),
+  lang = lang,
+  dark = TRUE
+)
+```
+
+:::
+
 ## Lectures par mois
 
 Le nombre total de pages consignées au carnet chaque mois, pour les douze derniers mois de l'historique disponible, au maximum.

@@ -133,6 +133,41 @@ show_interactive_stats_plot(
 
 :::
 
+## Cumulative Reading
+
+The running total of pages logged since the beginning of the recorded reading history.
+
+::: {.stats-chart .stats-chart--light}
+
+```{r}
+#| echo: false
+#| warning: false
+
+show_interactive_stats_plot(
+  plot_cumulative_reading(stats, lang, dark = FALSE),
+  lang = lang,
+  dark = FALSE
+)
+```
+
+:::
+
+::: {.stats-chart .stats-chart--dark}
+
+```{r}
+#| echo: false
+#| warning: false
+
+show_interactive_stats_plot(
+  plot_cumulative_reading(stats, lang, dark = TRUE),
+  lang = lang,
+  dark = TRUE
+)
+```
+
+:::
+
+
 ## Monthly Reading
 
 Total pages recorded in daily reading logs each month, covering up to the most recent twelve months in the dataset.

@@ -667,7 +667,105 @@ plot_monthly_completions <- function(
     )
 }
 
+# --------------------------------------------------
+# 9. Cumulative reading chart
+# --------------------------------------------------
 
+plot_cumulative_reading <- function(
+    data,
+    lang = "en",
+    dark = FALSE
+) {
+
+  if (nrow(data$daily_reading) == 0) {
+    return(NULL)
+  }
+
+  palette <- stats_palette(dark)
+
+  plot_data <- data$daily_reading |>
+    arrange(date) |>
+    mutate(
+      cumulative_pages = cumsum(
+        replace_na(pages_read, 0L)
+      ),
+      daily_label = if_else(
+        is.na(pages_read),
+        if (lang == "fr") {
+          "Inconnu"
+        } else {
+          "Unknown"
+        },
+        m_number(pages_read, lang)
+      ),
+      tooltip = paste0(
+        m_date(date, lang, style = "short"),
+        "\n",
+        if (lang == "fr") {
+          "Pages consignées ce jour : "
+        } else {
+          "Pages logged that day: "
+        },
+        daily_label,
+        "\n",
+        if (lang == "fr") {
+          "Total cumulatif : "
+        } else {
+          "Cumulative total: "
+        },
+        m_number(cumulative_pages, lang)
+      ),
+      data_id = as.character(date)
+    )
+
+  ggplot(
+    plot_data,
+    aes(x = date, y = cumulative_pages)
+  ) +
+
+    geom_line(
+      color = palette$accent,
+      linewidth = 0.9
+    ) +
+
+    geom_point_interactive(
+      aes(
+        tooltip = tooltip,
+        data_id = data_id
+      ),
+      color = palette$accent,
+      size = 1.8
+    ) +
+
+    scale_x_date(
+      breaks = scales::breaks_pretty(n = 5),
+      labels = function(x) {
+        m_date(x, lang, style = "short")
+      }
+    ) +
+
+    scale_y_continuous(
+      breaks = scales::breaks_pretty(n = 5),
+      labels = function(x) {
+        m_number(x, lang)
+      },
+      limits = c(0, NA),
+      expand = expansion(
+        mult = c(0, 0.08)
+      )
+    ) +
+
+    labs(
+      x = NULL,
+      y = if (lang == "fr") {
+        "Pages cumulées"
+      } else {
+        "Cumulative pages"
+      }
+    ) +
+
+    stats_theme(dark)
+}
 # --------------------------------------------------
 # 7. Display static charts or localized empty state
 # --------------------------------------------------
