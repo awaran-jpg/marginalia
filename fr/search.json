@@ -11,14 +11,14 @@
     "href": "statistics.html#mes-lectures-en-bref",
     "title": "Statistiques de lecture",
     "section": "Mes lectures en bref",
-    "text": "Mes lectures en bref\n\n\n1\nLivres en cours\n\n\n6\nLivres terminés\n\n\n1 760\nPages des livres terminés\n\n\n851\nPages consignées au carnet"
+    "text": "Mes lectures en bref\n\n\n1\nLivres en cours\n\n\n6\nLivres terminés\n\n\n1 760\nPages des livres terminés\n\n\n974\nPages consignées au carnet"
   },
   {
     "objectID": "statistics.html#habitudes-de-lecture",
     "href": "statistics.html#habitudes-de-lecture",
     "title": "Statistiques de lecture",
     "section": "Habitudes de lecture",
-    "text": "Habitudes de lecture\n\n\n21\nJournées de lecture consignées\n\n\n25,8\nMoyenne de pages par jour\n\n\n40,5\nMoyenne de pages par jour de lecture\n\n\n\nLes moyennes quotidiennes sont calculées de la première à la dernière date consignée au carnet. Les journées sans entrée comptent pour zéro dans ces calculs, même si l’absence d’une entrée ne veut pas nécessairement dire que je n’ai rien lu cette journée-là.\nLe nombre de pages des livres terminés et le nombre de pages consignées au carnet constituent deux mesures distinctes qu’il ne faut pas additionner."
+    "text": "Habitudes de lecture\n\n\n22\nJournées de lecture consignées\n\n\n28,6\nMoyenne de pages par jour\n\n\n44,3\nMoyenne de pages par jour de lecture\n\n\n\nLes moyennes quotidiennes sont calculées de la première à la dernière date consignée au carnet. Les journées sans entrée comptent pour zéro dans ces calculs, même si l’absence d’une entrée ne veut pas nécessairement dire que je n’ai rien lu cette journée-là.\nLe nombre de pages des livres terminés et le nombre de pages consignées au carnet constituent deux mesures distinctes qu’il ne faut pas additionner."
   },
   {
     "objectID": "statistics.html#lectures-récentes",
@@ -67,14 +67,14 @@
     "href": "index.html#mes-lectures-en-bref",
     "title": "Marginalia",
     "section": "Mes lectures en bref",
-    "text": "Mes lectures en bref\n\n\n1\nLivre en cours\n\n\n6\nLivres terminés\n\n\n851\nPages consignées"
+    "text": "Mes lectures en bref\n\n\n1\nLivre en cours\n\n\n6\nLivres terminés\n\n\n974\nPages consignées"
   },
   {
     "objectID": "index.html#en-cours-de-lecture",
     "href": "index.html#en-cours-de-lecture",
     "title": "Marginalia",
     "section": "En cours de lecture",
-    "text": "En cours de lecture\n\n\n\n\n\n\n\n\n\n\nEN COURS DE LECTURE\n\nThe Gay Place\n\nBilly Lee Brammer\n\n\n\n\nPage 0 sur 526 · 0 %"
+    "text": "En cours de lecture\n\n\n\n\n\n\n\n\n\n\nEN COURS DE LECTURE\n\nThe Gay Place\n\nBilly Lee Brammer\n\n\n\n\nPage 123 sur 526 · 23,4 %"
   },
   {
     "objectID": "index.html#dernières-lectures",
@@ -298,7 +298,7 @@
     "href": "books/B005.html",
     "title": "The Gay Place",
     "section": "",
-    "text": "RENSEIGNEMENTS SUR LA LECTURE\n\n\nStatut\nEn cours\n\n\nNombre de pages\n526 pages\n\n\nDébut de lecture\n21 décembre 2026\n\n\nFin de lecture\nNon consigné"
+    "text": "RENSEIGNEMENTS SUR LA LECTURE\n\n\nStatut\nEn cours\n\n\nNombre de pages\n526 pages\n\n\nDébut de lecture\n21 décembre 2026\n\n\nFin de lecture\nNon consigné\n\n\nDernière page consignée\n123\n\n\nProgression de la lecture\n23,4 %"
   },
   {
     "objectID": "books/B005.html#mes-réflexions",
@@ -312,7 +312,7 @@
     "href": "books/B005.html#reading-history",
     "title": "The Gay Place",
     "section": "Historique de lecture",
-    "text": "Historique de lecture"
+    "text": "Historique de lecture\n\n\n\n\n\nDate\nPages lues\nPage atteinte\n\n\n\n\n2026-12-21\n19\n19\n\n\n2026-12-22\n104\n123"
   },
   {
     "objectID": "books/B010.html",
