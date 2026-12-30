@@ -1,5 +1,5 @@
 ---
-title: "The Argumentative Indian: Writings on Indian History, Culture and Identity"
+title: "The Argumentative Indian"
 subtitle: "Amartya Sen"
 ---
 
