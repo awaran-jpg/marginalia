@@ -11,14 +11,14 @@
     "href": "statistics.html#reading-overview",
     "title": "Reading Statistics",
     "section": "Reading Overview",
-    "text": "Reading Overview\n\n\n1\nCurrently reading\n\n\n7\nBooks completed\n\n\n2,286\nPages in completed books\n\n\n1,432\nPages logged by date"
+    "text": "Reading Overview\n\n\n1\nCurrently reading\n\n\n7\nBooks completed\n\n\n2,286\nPages in completed books\n\n\n1,484\nPages logged by date"
   },
   {
     "objectID": "statistics.html#reading-habits",
     "href": "statistics.html#reading-habits",
     "title": "Reading Statistics",
     "section": "Reading Habits",
-    "text": "Reading Habits\n\n\n28\nDays with logged reading\n\n\n33.3\nAvg. pages per calendar day\n\n\n51.1\nAvg. pages per reading day\n\n\n\nDaily averages are calculated from the first to the latest recorded reading date. Dates without entries are treated as zero for these calculations, although an unlogged day does not necessarily mean no reading occurred.\nCompleted-book page counts and daily page logs are separate measures and should not be added together."
+    "text": "Reading Habits\n\n\n28\nDays with logged reading\n\n\n34.5\nAvg. pages per calendar day\n\n\n53\nAvg. pages per reading day\n\n\n\nDaily averages are calculated from the first to the latest recorded reading date. Dates without entries are treated as zero for these calculations, although an unlogged day does not necessarily mean no reading occurred.\nCompleted-book page counts and daily page logs are separate measures and should not be added together."
   },
   {
     "objectID": "statistics.html#recent-reading-activity",
@@ -67,14 +67,14 @@
     "href": "index.html#reading-at-a-glance",
     "title": "Marginalia",
     "section": "Reading at a Glance",
-    "text": "Reading at a Glance\n\n\n1\nCurrently reading\n\n\n7\nBooks completed\n\n\n1,432\nPages logged"
+    "text": "Reading at a Glance\n\n\n1\nCurrently reading\n\n\n7\nBooks completed\n\n\n1,484\nPages logged"
   },
   {
     "objectID": "index.html#currently-reading",
     "href": "index.html#currently-reading",
     "title": "Marginalia",
     "section": "Currently Reading",
-    "text": "Currently Reading\n\n\n\n\n\n\n\n\n\n\nCURRENTLY READING\n\nLong Island\n\nColm Tóibín\n\n\n\n\nPage 55 of 294 · 18.7%"
+    "text": "Currently Reading\n\n\n\n\n\n\n\n\n\n\nCURRENTLY READING\n\nLong Island\n\nColm Tóibín\n\n\n\n\nPage 107 of 294 · 36.4%"
   },
   {
     "objectID": "index.html#recently-completed",
@@ -375,7 +375,7 @@
     "href": "books/B016.html",
     "title": "Long Island",
     "section": "",
-    "text": "READING DETAILS\n\n\nStatus\nReading\n\n\nLength\n294 pages\n\n\nStarted\nDecember 31, 2026\n\n\nFinished\nNot recorded\n\n\nLast recorded page\n55\n\n\nReading progress\n18.7%"
+    "text": "READING DETAILS\n\n\nStatus\nReading\n\n\nLength\n294 pages\n\n\nStarted\nDecember 31, 2026\n\n\nFinished\nNot recorded\n\n\nLast recorded page\n107\n\n\nReading progress\n36.4%"
   },
   {
     "objectID": "books/B016.html#my-reflections",
@@ -389,7 +389,7 @@
     "href": "books/B016.html#reading-history",
     "title": "Long Island",
     "section": "Reading History",
-    "text": "Reading History\n\n\n\n\n\nDate\nPages Read\nPage Reached\n\n\n\n\n2026-12-31\n55\n55"
+    "text": "Reading History\n\n\n\n\n\nDate\nPages Read\nPage Reached\n\n\n\n\n2026-12-31\n107\n107"
   },
   {
     "objectID": "books/lavalee-des-avales.html",
