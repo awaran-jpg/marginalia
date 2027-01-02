@@ -18,7 +18,7 @@
     "href": "statistics.html#reading-habits",
     "title": "Reading Statistics",
     "section": "Reading Habits",
-    "text": "Reading Habits\n\n\n28\nDays with logged reading\n\n\n34.5\nAvg. pages per calendar day\n\n\n53\nAvg. pages per reading day\n\n\n\nDaily averages are calculated from the first to the latest recorded reading date. Dates without entries are treated as zero for these calculations, although an unlogged day does not necessarily mean no reading occurred.\nCompleted-book page counts and daily page logs are separate measures and should not be added together."
+    "text": "Reading Habits\n\n\n28\nDays with logged reading\n\n\n4.1\nAvg. pages per calendar day\n\n\n53\nAvg. pages per reading day\n\n\n\nDaily averages are calculated from the first to the latest recorded reading date. Dates without entries are treated as zero for these calculations, although an unlogged day does not necessarily mean no reading occurred.\nCompleted-book page counts and daily page logs are separate measures and should not be added together."
   },
   {
     "objectID": "statistics.html#recent-reading-activity",
@@ -389,7 +389,7 @@
     "href": "books/B016.html#reading-history",
     "title": "Long Island",
     "section": "Reading History",
-    "text": "Reading History\n\n\n\n\n\nDate\nPages Read\nPage Reached\n\n\n\n\n2026-12-31\n107\n107"
+    "text": "Reading History\n\n\n\n\n\nDate\nPages Read\nPage Reached\n\n\n\n\n2026-01-01\n241\n241\n\n\n2026-12-31\n-134\n107"
   },
   {
     "objectID": "books/lavalee-des-avales.html",
